@@ -9,15 +9,20 @@ async def health():
     return {"status": "ok"}
 
 
-@app.get("/api/data_source_one")
+@app.api_route("/api/data_source_one", methods=["GET", "HEAD"])
 async def source_one():
     await asyncio.sleep(1)
     return {"source": "one", "data": [1, 2, 3]}
 
 
-@app.get("/api/data_source_two")
+@app.api_route("/api/data_source_two", methods=["GET", "HEAD"])
 async def source_two(fail: bool = False):
     await asyncio.sleep(1)
+
     if fail:
-        raise HTTPException(status_code=500, detail="Internal Server Error")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal Server Error"
+        )
+
     return {"source": "two", "data": [4, 5, 6]}
